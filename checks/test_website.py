@@ -149,6 +149,10 @@ class Website(unittest.TestCase):
 
     def test_policy_and_contact(self):
         doc = (SITE / "privacy.html").read_text()
+        self.assertIn("لا يتوفر خيار حفظ المرفقات مباشرة في iCloud", doc)
+        self.assertIn("does not offer direct attachment storage in iCloud", doc)
+        self.assertIn("النقل بين الأجهزة", doc)
+        self.assertIn("automatic backups and device transfers", doc)
         for selector in (
             "RevenueCat",
             "Google Places",
