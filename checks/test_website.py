@@ -147,6 +147,13 @@ class Website(unittest.TestCase):
             self.assertEqual(len(sections(ROOT)), 2)
             self.assertEqual(sections(ROOT), sections(SITE), name)
 
+    def test_shared_device_and_local_photos(self):
+        policy = (SITE / "privacy.html").read_text()
+        for text in ("بالحساب نفسه لفتحها", "نسخة طبلون المحلية فقط",
+                     "the same account to reopen", "only Tablon’s local copy"):
+            self.assertIn(text, policy)
+            self.assertIn(text, (ROOT / "privacy.html").read_text())
+
     def test_policy_and_contact(self):
         doc = (SITE / "privacy.html").read_text()
         self.assertIn("لا يتوفر خيار حفظ المرفقات مباشرة في iCloud", doc)
